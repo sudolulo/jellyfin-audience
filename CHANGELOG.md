@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Retarget the plugin to Jellyfin 12.4 and .NET 10; older server versions are no longer supported by this build.
 - Secret scanning runs Gitleaks 8.30.1 from a digest-pinned container image instead of downloading a release archive in the job.
 
+### Fixed
+- The test project references `Jellyfin.Controller` directly: the plugin's compile-only reference
+  left the test host without the server assemblies, so every rule test failed to load.
+
 ## [1.0.0] - 2026-09-19
 
 ### Added
